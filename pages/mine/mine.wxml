@@ -1,0 +1,33 @@
+<view class="page mine-page">
+  <view class="profile-card">
+    <image wx:if="{{wxProfile.avatarUrl}}" class="profile-avatar image-avatar" src="{{wxProfile.avatarUrl}}" mode="aspectFill"></image>
+    <view wx:else class="profile-avatar">{{currentUser.icon}}</view>
+    <view class="profile-info">
+      <view class="profile-name">{{wxProfile.nickname || currentUser.name}}</view>
+      <view class="profile-meta">{{family.name}} · {{currentUser.role}}</view>
+    </view>
+  </view>
+
+  <view class="wechat-card">
+    <view class="wechat-title">个人资料</view>
+    <view class="wechat-text">昵称和头像用于家庭成员识别。</view>
+    <button class="avatar-picker" open-type="chooseAvatar" bindchooseavatar="handleAvatarChoose">
+      <image wx:if="{{profileForm.avatarUrl}}" class="avatar-preview" src="{{profileForm.avatarUrl}}" mode="aspectFill"></image>
+      <view wx:else class="avatar-placeholder">选头像</view>
+    </button>
+    <input class="field nickname-field" type="text" maxlength="16" placeholder="填写昵称，可不填" value="{{profileForm.nickname}}" bindinput="handleNicknameInput" />
+    <button class="primary-button login-button" bindtap="handleWechatLogin">保存资料</button>
+  </view>
+
+  <view class="stats-grid">
+    <view class="stat-card">
+      <text class="stat-number">{{createdCount}}</text>
+      <text class="stat-label">我添加的</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-number">{{claimedCount}}</text>
+      <text class="stat-label">我认领的</text>
+    </view>
+  </view>
+
+</view>

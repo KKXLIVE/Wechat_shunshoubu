@@ -1,0 +1,60 @@
+<view class="page family-page">
+  <view wx:if="{{!hasFamily}}" class="create-card">
+    <view class="create-title">开始使用顺手补</view>
+    <view class="create-text">创建一个家庭，或输入家人分享的邀请码加入。</view>
+    <view
+      wx:if="{{useCloud && !isLoggedIn}}"
+      class="login-tip {{connectionState === 'error' ? 'connection-error' : ''}}"
+      bindtap="retryConnection"
+    >{{connectionMessage}}</view>
+
+    <view class="mode-tabs">
+      <view class="mode-tab {{mode === 'create' ? 'active' : ''}}" data-mode="create" bindtap="switchMode">创建家庭</view>
+      <view class="mode-tab {{mode === 'join' ? 'active' : ''}}" data-mode="join" bindtap="switchMode">加入家庭</view>
+    </view>
+
+    <view wx:if="{{mode === 'create'}}">
+      <input class="field create-field" placeholder="家庭名称，例如：我们家" value="{{familyName}}" bindinput="handleFamilyNameInput" />
+      <input class="field create-field" placeholder="你的称呼，例如：妈妈" value="{{nicknameInFamily}}" bindinput="handleNicknameInput" />
+      <button class="primary-button create-button" bindtap="handleCreateFamily" disabled="{{isSubmitting}}">创建家庭</button>
+    </view>
+
+    <view wx:else>
+      <input class="field create-field" placeholder="输入家庭邀请码" value="{{inviteCode}}" bindinput="handleInviteCodeInput" />
+      <input class="field create-field" placeholder="你的称呼，例如：爸爸" value="{{nicknameInFamily}}" bindinput="handleNicknameInput" />
+      <button class="primary-button create-button" bindtap="handleJoinFamily" disabled="{{isSubmitting}}">加入家庭</button>
+    </view>
+  </view>
+
+  <view wx:else class="family-header">
+    <view>
+      <view class="eyebrow">家庭空间</view>
+      <view class="family-name">{{family.name}}</view>
+      <view class="family-subtitle invite-code-row" bindtap="handleCopyInviteCode">邀请码：{{family.inviteCode || family.invitedCode || '暂无'}} · 点击复制</view>
+    </view>
+    <button class="invite-button" open-type="share">邀请</button>
+  </view>
+
+  <view wx:if="{{hasFamily}}" class="section-title">成员</view>
+  <view wx:if="{{hasFamily}}" class="member-list">
+    <view wx:for="{{members}}" wx:key="id" class="member-card">
+      <view class="avatar">{{item.icon}}</view>
+      <view class="member-info">
+        <view class="member-name">{{item.name}}</view>
+        <view class="member-role">{{item.role}}</view>
+      </view>
+      <view wx:if="{{item.id === currentUser.id}}" class="self-tag">当前</view>
+    </view>
+  </view>
+
+  <view wx:if="{{hasFamily}}" class="family-actions">
+    <button class="secondary-danger-button" bindtap="handleLeaveFamily">退出当前家庭</button>
+  </view>
+
+  <view class="section-title">家庭规则</view>
+  <view class="rule-list">
+    <view class="rule-item">一个人发现缺货，点一下加入清单。</view>
+    <view class="rule-item">准备去买的人点击“我来买”。</view>
+    <view class="rule-item">认领后其他人能看到，避免重复买。</view>
+  </view>
+</view>

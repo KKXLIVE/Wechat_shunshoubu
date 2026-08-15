@@ -1,0 +1,82 @@
+.history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx;
+  border-radius: 28rpx;
+  background: #ffffff;
+  box-shadow: 0 18rpx 48rpx rgba(49, 45, 36, 0.08);
+}
+
+.eyebrow {
+  color: #16785f;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.history-title {
+  margin-top: 12rpx;
+  color: #25231f;
+  font-size: 44rpx;
+  font-weight: 800;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  margin-top: 28rpx;
+}
+
+.history-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding: 26rpx;
+  border-radius: 22rpx;
+  background: #ffffff;
+}
+
+.history-main {
+  flex: 1;
+}
+
+.history-name {
+  color: #25231f;
+  font-size: 32rpx;
+  font-weight: 800;
+}
+
+.history-meta {
+  margin-top: 10rpx;
+  color: #7a756b;
+  font-size: 25rpx;
+  line-height: 1.45;
+}
+
+.history-time {
+  flex: 0 0 auto;
+  color: #8a8375;
+  font-size: 24rpx;
+}
+
+.empty-state {
+  margin-top: 28rpx;
+  padding: 54rpx 30rpx;
+  border-radius: 24rpx;
+  background: #ffffff;
+  text-align: center;
+}
+
+.empty-title {
+  color: #25231f;
+  font-size: 32rpx;
+  font-weight: 800;
+}
+
+.empty-text {
+  margin-top: 14rpx;
+  color: #7a756b;
+  font-size: 26rpx;
+}

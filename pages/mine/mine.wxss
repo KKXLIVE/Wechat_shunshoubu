@@ -1,0 +1,162 @@
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 22rpx;
+  padding: 32rpx;
+  border-radius: 28rpx;
+  background: #ffffff;
+  box-shadow: 0 18rpx 48rpx rgba(49, 45, 36, 0.08);
+}
+
+.profile-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: #e9efe8;
+  color: #16785f;
+  font-size: 40rpx;
+  font-weight: 800;
+}
+
+.image-avatar {
+  display: block;
+  background: #e9efe8;
+}
+
+.login-button {
+  margin-top: 22rpx;
+}
+
+.wechat-card {
+  margin-top: 22rpx;
+  padding: 26rpx;
+  border-radius: 24rpx;
+  background: #ffffff;
+}
+
+.wechat-title {
+  color: #25231f;
+  font-size: 32rpx;
+  font-weight: 800;
+}
+
+.wechat-text {
+  margin-top: 10rpx;
+  color: #7a756b;
+  font-size: 25rpx;
+  line-height: 1.45;
+}
+
+.avatar-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 132rpx;
+  height: 132rpx;
+  margin-top: 22rpx;
+  border-radius: 50%;
+  background: #e9efe8;
+  overflow: hidden;
+}
+
+.avatar-preview {
+  width: 132rpx;
+  height: 132rpx;
+  border-radius: 50%;
+}
+
+.avatar-placeholder {
+  color: #16785f;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.nickname-field {
+  margin-top: 20rpx;
+}
+
+.profile-info {
+  flex: 1;
+}
+
+.profile-name {
+  color: #25231f;
+  font-size: 38rpx;
+  font-weight: 800;
+}
+
+.profile-meta {
+  margin-top: 10rpx;
+  color: #7a756b;
+  font-size: 25rpx;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16rpx;
+  margin-top: 22rpx;
+}
+
+.stat-card {
+  min-height: 132rpx;
+  padding: 22rpx;
+  border-radius: 22rpx;
+  background: #ffffff;
+}
+
+.stat-number {
+  display: block;
+  color: #16785f;
+  font-size: 44rpx;
+  font-weight: 800;
+}
+
+.stat-label {
+  display: block;
+  margin-top: 8rpx;
+  color: #7a756b;
+  font-size: 24rpx;
+}
+
+.setting-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24rpx;
+  padding: 26rpx;
+  border-radius: 22rpx;
+  background: #ffffff;
+}
+
+.setting-title {
+  color: #25231f;
+  font-size: 30rpx;
+  font-weight: 800;
+}
+
+.setting-text {
+  margin-top: 10rpx;
+  color: #7a756b;
+  font-size: 24rpx;
+}
+
+.action-button {
+  width: 100%;
+  margin-top: 14rpx;
+}
+
+.debug-card {
+  margin-top: 18rpx;
+  padding: 22rpx;
+  border-radius: 18rpx;
+  background: #ffffff;
+  color: #4f4a40;
+  font-size: 24rpx;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-all;
+}

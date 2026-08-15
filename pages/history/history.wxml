@@ -1,0 +1,24 @@
+<view class="page history-page">
+  <view class="history-header">
+    <view>
+      <view class="eyebrow">已买到</view>
+      <view class="history-title">补货记录</view>
+    </view>
+    <view class="pill">{{doneTasks.length}} 条</view>
+  </view>
+
+  <view wx:if="{{doneTasks.length}}" class="history-list">
+    <view wx:for="{{doneTasks}}" wx:key="id" class="history-card">
+      <view class="history-main">
+        <view class="history-name">{{item.itemName}}</view>
+        <view class="history-meta">{{item.quantity}} · {{item.createdByName}}添加 · {{item.completedByName}}买到</view>
+      </view>
+      <view class="history-time">{{item.completedText}}</view>
+    </view>
+  </view>
+
+  <view wx:else class="empty-state">
+    <view class="empty-title">还没有完成记录</view>
+    <view class="empty-text">买完后点“已买到”，这里会自动保存。</view>
+  </view>
+</view>

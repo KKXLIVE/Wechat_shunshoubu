@@ -1,0 +1,162 @@
+<view class="page index-page">
+  <view class="page-inner">
+    <view class="dashboard-shell">
+      <view class="left-column">
+        <view class="hero">
+          <view>
+            <view class="eyebrow">{{family.name}}</view>
+            <view class="title">发一个补货提醒</view>
+            <view class="subtitle">你点一下，家庭清单立即同步；谁去买，谁认领。</view>
+          </view>
+          <view class="user-switch">
+            <text>{{currentUser.name}}</text>
+            <text class="switch-mark">本人</text>
+          </view>
+        </view>
+
+        <view class="send-panel">
+          <view class="send-copy">
+            <view class="send-title">现在缺什么？</view>
+            <view class="send-subtitle">选择一个物品，发送到家庭补货清单。</view>
+          </view>
+          <view class="send-status">
+            <text class="send-dot"></text>
+            <text>同步给 {{pushedMemberCount}} 位家人</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="right-column">
+        <view wx:if="{{!hasFamily}}" class="setup-card">
+          <view class="setup-title">开始使用顺手补</view>
+          <view class="setup-text">创建家庭或加入家人的家庭后，就可以同步补货提醒和认领状态。</view>
+          <button class="primary-button setup-button" bindtap="goFamily">创建或加入家庭</button>
+        </view>
+
+        <view class="flow-card">
+          <view class="flow-step active">
+            <view class="flow-icon">1</view>
+            <view class="flow-label">发提醒</view>
+          </view>
+          <view class="flow-line"></view>
+          <view class="flow-step active">
+            <view class="flow-icon">2</view>
+            <view class="flow-label">家人认领</view>
+          </view>
+          <view class="flow-line"></view>
+          <view class="flow-step">
+            <view class="flow-icon">3</view>
+            <view class="flow-label">买完完成</view>
+          </view>
+        </view>
+
+        <view class="summary-row">
+          <view class="summary-item">
+            <text class="summary-number">{{pendingCount}}</text>
+            <text class="summary-label">等待家人认领</text>
+          </view>
+          <view class="summary-item">
+            <text class="summary-number">{{claimedCount}}</text>
+            <text class="summary-label">已有人去买</text>
+          </view>
+          <view class="summary-item">
+            <text class="summary-number">{{myPublishedCount}}</text>
+            <text class="summary-label">我发出的提醒</text>
+          </view>
+        </view>
+
+        <view class="notice">
+          <view class="notice-dot"></view>
+          <view class="notice-text">补货提醒会保存到服务器，家庭成员打开小程序即可同步看到。</view>
+        </view>
+
+        <view class="section-title">已发出的补货提醒</view>
+        <view wx:if="{{activeTasks.length}}" class="task-list">
+          <view wx:for="{{activeTasks}}" wx:key="id" class="task-card {{item.status === 'claimed' ? 'claimed-card' : ''}}">
+            <view wx:if="{{item.isMine}}" class="mine-tag">我发出的提醒</view>
+            <view class="task-main">
+              <view>
+                <view class="task-name">{{item.itemName}}</view>
+                <view class="task-meta">
+                  <text>{{item.quantity}}</text>
+                  <text wx:if="{{item.note}}"> · {{item.note}}</text>
+                </view>
+                <view class="task-footer">
+                  <text>{{item.createdByName}}添加</text>
+                  <text wx:if="{{item.status === 'pending'}}"> · 已同步</text>
+                  <text wx:if="{{item.status === 'claimed'}}"> · {{item.claimedByName}}已认领</text>
+                </view>
+              </view>
+              <view class="status-badge {{item.status}}">
+                {{item.statusText}}
+              </view>
+            </view>
+
+            <view class="push-flow {{item.status}}">
+              <view class="push-icon">{{item.status === 'pending' ? '推' : '领'}}</view>
+              <view class="push-info">
+                <view class="push-title">{{item.flowText}}</view>
+                <view class="push-desc">{{item.actionHint}}</view>
+              </view>
+            </view>
+
+            <view class="task-actions">
+              <button wx:if="{{item.status === 'pending'}}" class="primary-button compact-button" data-id="{{item.id}}" bindtap="handleClaim">
+                我来买
+              </button>
+              <button wx:if="{{item.status === 'claimed' && item.claimedBy === currentUser.id}}" class="primary-button compact-button" data-id="{{item.id}}" bindtap="handleComplete">
+                已买到
+              </button>
+              <button wx:if="{{item.status === 'claimed' && item.claimedBy === currentUser.id}}" class="secondary-button compact-button" data-id="{{item.id}}" bindtap="handleCancelClaim">
+                取消认领
+              </button>
+              <view wx:if="{{item.status === 'claimed' && item.claimedBy !== currentUser.id}}" class="locked-tip">
+                {{item.claimedByName}}正在买
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view wx:else class="empty-state">
+          <view class="empty-title">还没有发出的补货提醒</view>
+          <view class="empty-text">家里缺东西时，点左侧/下方的物品就能提醒家人。</view>
+        </view>
+      </view>
+
+      <view class="quick-section">
+        <view class="section-title">快速发送提醒</view>
+        <view class="quick-grid">
+          <view wx:for="{{commonItems}}" wx:key="name" class="quick-item" data-index="{{index}}" bindtap="openAddSheet">
+            <view class="quick-icon">{{item.icon}}</view>
+            <view class="quick-name">{{item.name}}</view>
+          </view>
+          <view class="quick-item custom-item" bindtap="openCustomSheet">
+            <view class="quick-icon">+</view>
+            <view class="quick-name">其他</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{sheetVisible}}" class="sheet-mask" bindtap="closeSheet">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-handle"></view>
+      <view class="sheet-title">{{selectedItem.name || '添加物品'}}</view>
+
+      <input wx:if="{{isCustom}}" class="field sheet-field" placeholder="输入要买的东西" value="{{customName}}" bindinput="handleCustomNameInput" />
+
+      <view class="sheet-label">买多少</view>
+      <view class="quantity-row">
+        <view wx:for="{{quantityOptions}}" wx:key="*this" class="quantity-chip {{selectedQuantity === item ? 'selected' : ''}}" data-value="{{item}}" bindtap="selectQuantity">
+          {{item}}
+        </view>
+      </view>
+
+      <view class="sheet-label">备注</view>
+      <input class="field sheet-field" placeholder="可不填，例如：厨房快没了" value="{{note}}" bindinput="handleNoteInput" />
+
+      <button class="primary-button sheet-button" bindtap="handleAddTask">推送给家人</button>
+    </view>
+  </view>
+</view>
